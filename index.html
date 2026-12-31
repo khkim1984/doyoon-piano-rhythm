@@ -77,7 +77,8 @@
       </div>
       <div class="opt"><span class="opt-k">건반</span>
         <div class="chips" id="laneChips">
-          <button data-v="4" class="on">4개</button>
+          <button data-v="real" class="on">실제 건반</button>
+          <button data-v="4">4개</button>
           <button data-v="5">5개</button>
         </div>
       </div>
@@ -110,7 +111,7 @@
       <div class="countdown" id="countdown"></div>
       <div class="progress"><i id="progressBar"></i></div>
     </div>
-    <div class="piano-dock">
+    <div class="piano-dock" id="playDock">
       <div class="keys-rail" aria-hidden="true"><i></i><span>DOYOON · GRAND PIANO</span><i></i></div>
       <div class="keys" id="keys"></div>
     </div>
@@ -122,7 +123,7 @@
       <button id="btnFreeBack" class="hud-btn" aria-label="뒤로">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 8.5 12l7 7 1.5-1.5L11.5 12 17 6.5z"/></svg>
       </button>
-      <div class="hud-song"><span>자유 연주</span><span class="hud-meta">도 ~ 높은 도 · 흰 건반 8 + 검은 건반 5</span></div>
+      <div class="hud-song"><span>자유 연주</span><span class="hud-meta" id="freeMeta">도~높은 도 · 흰 건반 8 + 검은 건반 5</span></div>
       <div class="hud-score"><button id="btnFreeLabel" class="hud-btn small">계이름</button></div>
     </div>
     <div class="free-stage">
@@ -131,9 +132,18 @@
       <div class="free-notes" id="freeNotes"></div>
       <div class="free-hint">건반을 마음껏 눌러 보세요! ♪</div>
     </div>
-    <div class="piano-dock">
+    <div class="piano-dock free-dock">
+      <div class="free-bar">
+        <button id="btnFreeOctDown" class="fbtn" aria-label="한 옥타브 낮게">◀</button>
+        <div class="free-range" id="freeRange">C4 ~ C5 · 도~높은 도</div>
+        <button id="btnFreeOctUp" class="fbtn" aria-label="한 옥타브 높게">▶</button>
+        <div class="chips free-size" id="freeSizeChips">
+          <button data-v="1" class="on">1옥타브</button>
+          <button data-v="2">2옥타브</button>
+        </div>
+      </div>
       <div class="keys-rail" aria-hidden="true"><i></i><span>DOYOON · GRAND PIANO</span><i></i></div>
-      <div class="free-keys" id="freeKeys"></div>
+      <div class="free-keys pkeys" id="freeKeys"></div>
     </div>
   </section>
 
@@ -211,7 +221,8 @@
       <div class="set-row">
         <span>건반 개수</span>
         <div class="chips" id="laneChips2">
-          <button data-v="4" class="on">4개</button>
+          <button data-v="real" class="on">실제 건반</button>
+          <button data-v="4">4개</button>
           <button data-v="5">5개</button>
         </div>
       </div>

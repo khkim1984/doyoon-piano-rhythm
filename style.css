@@ -528,26 +528,61 @@ html, body {
 .free-big.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .free-big.sharp { color: var(--gold-p); text-shadow: 0 0 38px rgba(229, 193, 88, .75), 0 5px 0 rgba(0, 0, 0, .55); }
 
+/* 자유 연주 툴바 — 옥타브 이동 + 1/2옥타브 전환 */
+.free-dock { padding-left: 8px; padding-right: 8px; }
+.free-bar {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 0 2px;
+  min-height: 40px;
+}
+.fbtn {
+  flex: 0 0 auto;
+  width: 34px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hair-2);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #24242B, #16161A);
+  color: var(--gold-l);
+  font-size: 12px; font-weight: 900; font-family: var(--font);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08);
+  cursor: pointer;
+  transition: transform .08s, border-color .12s, opacity .12s;
+}
+.fbtn:hover:not(:disabled) { border-color: rgba(229, 193, 88, .55); }
+.fbtn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.fbtn:disabled { opacity: .28; cursor: default; }
+.free-range {
+  flex: 1 1 auto; min-width: 0;
+  text-align: center;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .2px;
+  color: var(--ivory);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.free-size { flex: 0 0 auto; }
+
 .free-keys { position: relative; height: clamp(150px, 32vh, 250px); touch-action: none; }
 .white-bed { position: absolute; inset: 0; display: flex; }
 .black-bed { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-.free-keys .key.white { height: 100%; overflow: hidden; }
-.free-keys .key.white .key-label {
+/* pkeys = 실제 건반(자유 연주 + 리듬게임 실제 건반 모드 공용) */
+.pkeys { position: relative; touch-action: none; }
+.pkeys .key.white { height: 100%; overflow: hidden; }
+.pkeys .key.white .key-label {
   position: absolute; left: 0; right: 0; bottom: 24px;
   text-align: center;
   font-size: clamp(17px, 2.6vw, 30px);
   color: rgba(24, 24, 28, .86);
   opacity: 1;
 }
-.free-keys .key.white .key-hint {
+.pkeys .key.white .key-hint {
   position: absolute; left: 0; right: 0; bottom: 8px;
   text-align: center;
   font-size: 10px; font-weight: 900; letter-spacing: 1.5px;
   color: rgba(24, 24, 28, .38);
   pointer-events: none;
 }
-.free-keys .key.white.no-label .key-label { display: none; }
-.free-keys .key.black {
+.pkeys .key.white.no-label .key-label { display: none; }
+.pkeys .key.black {
   position: absolute; top: 0; height: 60%;
   pointer-events: auto;
   z-index: 1;
@@ -567,13 +602,13 @@ html, body {
   cursor: pointer;
   transition: transform .05s ease, box-shadow .05s ease, background .05s ease;
 }
-.free-keys .key.black .key-hint {
+.pkeys .key.black .key-hint {
   position: absolute; top: 8px; left: 0; right: 0; text-align: center;
   font-size: 9px; font-weight: 900; letter-spacing: .5px;
   color: rgba(255, 255, 255, .34);
   pointer-events: none;
 }
-.free-keys .key.black .key-label {
+.pkeys .key.black .key-label {
   font-size: clamp(10px, 1.35vw, 14px); font-weight: 900; line-height: 1;
   color: rgba(229, 193, 88, .82);
   text-shadow: 0 1px 0 rgba(0, 0, 0, .8);
@@ -581,7 +616,8 @@ html, body {
   white-space: nowrap;
   letter-spacing: -.2px;
 }
-.free-keys .key.black.active {
+.pkeys .key.black.no-label .key-label { display: none; }
+.pkeys .key.black.active {
   transform: translateY(4px);
   background: linear-gradient(180deg, #4C4D56 0%, #2B2B33 16%, #1D1D24 66%, #3B3524 100%);
   box-shadow:
@@ -589,7 +625,24 @@ html, body {
     inset 0 0 0 1.5px rgba(229, 193, 88, .85),
     inset 0 -12px 16px rgba(229, 193, 88, .35);
 }
-.free-keys .key.black.active .key-label { color: #F4E3A8; text-shadow: 0 0 10px rgba(229, 193, 88, .9); }
+.pkeys .key.black.active .key-label { color: #F4E3A8; text-shadow: 0 0 10px rgba(229, 193, 88, .9); }
+
+/* 리듬게임 — 실제 건반 모드: 건반이 화면 전체 폭에 캔버스 노트와 1:1로 맞는다 */
+.piano-dock.is-real { padding-left: 0; padding-right: 0; }
+.keys.is-real { height: clamp(132px, 28vh, 240px); }
+.keys.is-real .key-row { gap: 0; }
+.keys.is-real .key.white { border-radius: 0 0 9px 9px; }
+.keys.is-real .key.white .key-label {
+  bottom: 20px;
+  font-size: clamp(15px, 2.1vw, 24px);
+}
+.keys.is-real .key.white.c4::after {
+  content: ''; position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold-l); box-shadow: 0 0 10px rgba(229, 193, 88, .85);
+  pointer-events: none;
+}
+.keys.is-real .key.black { height: 62%; }
 
 /* ---------------- 오버레이 ---------------- */
 .overlay {
@@ -737,11 +790,20 @@ html, body {
   .key { border-radius: 4px 4px 9px 9px; padding-bottom: 9px; }
   .key .key-key { bottom: 20px; font-size: 10px; }
   .key .key-dot { width: 7px; height: 7px; bottom: 36px; }
+  .free-bar { gap: 4px; padding: 5px 0 1px; min-height: 34px; }
+  .fbtn { width: 30px; height: 28px; font-size: 11px; }
+  .free-range { font-size: 11px; }
   .free-keys { height: clamp(140px, 27vh, 220px); }
-  .free-keys .key.white .key-label { font-size: 16px; bottom: 20px; }
-  .free-keys .key.white .key-hint { font-size: 8.5px; bottom: 6px; letter-spacing: 1px; }
-  .free-keys .key.black { height: 58%; padding-bottom: 7px; }
-  .free-keys .key.black .key-hint { top: 6px; font-size: 8px; }
+  .pkeys .key.white .key-label { font-size: 16px; bottom: 20px; }
+  .pkeys .key.white .key-hint { font-size: 8.5px; bottom: 6px; letter-spacing: 1px; }
+  .pkeys .key.black { height: 58%; padding-bottom: 7px; }
+  .pkeys .key.black .key-hint { top: 6px; font-size: 8px; }
+  .pkeys.dense .key.white .key-label { font-size: 12px; bottom: 18px; }
+  .pkeys.dense .key.black .key-label { font-size: 8px; letter-spacing: -.4px; }
+  .pkeys.dense .key.white .key-hint { font-size: 7.5px; letter-spacing: .5px; }
+  .keys.is-real { height: clamp(120px, 25vh, 190px); }
+  .keys.is-real .key.white .key-label { font-size: 13px; bottom: 14px; }
+  .keys.is-real .key.white.c4::after { bottom: 40px; width: 6px; height: 6px; }
   .free-big { font-size: clamp(60px, 20vw, 110px); }
   .free-notes b { font-size: 13px; padding: 4px 9px; }
   .free-hint { font-size: 10px; }
