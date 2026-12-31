@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FFF3DC">
+<meta name="theme-color" content="#111114">
 <meta name="description" content="도윤이를 위한 피아노 리듬게임">
-<title>도윤이 피아노 리듬게임 🎹</title>
+<title>도윤이 피아노 리듬게임</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -21,15 +21,37 @@
   <section id="screen-lobby" class="screen active">
     <header class="lobby-head">
       <div class="brand">
-        <span class="brand-emoji">🎹</span>
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23242B"/><stop offset="1" stop-color="#0B0B0E"/></linearGradient>
+            <linearGradient id="lg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E3A8"/><stop offset="1" stop-color="#C79E2F"/></linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="url(#lg-bg)" stroke="#D4AF37" stroke-width="1.4"/>
+          <path d="M24 4.6 L25.3 8.6 L29.3 9.9 L25.3 11.2 L24 15.2 L22.7 11.2 L18.7 9.9 L22.7 8.6 Z" fill="url(#lg-gold)"/>
+          <rect x="8" y="18" width="32" height="2.6" rx="1.3" fill="url(#lg-gold)"/>
+          <rect x="9" y="22" width="5.4" height="17" rx="1.2" fill="#FAF9F6"/>
+          <rect x="15.1" y="22" width="5.4" height="17" rx="1.2" fill="#FAF9F6"/>
+          <rect x="21.2" y="22" width="5.4" height="17" rx="1.2" fill="#FAF9F6"/>
+          <rect x="27.3" y="22" width="5.4" height="17" rx="1.2" fill="#FAF9F6"/>
+          <rect x="33.4" y="22" width="5.4" height="17" rx="1.2" fill="#FAF9F6"/>
+          <rect x="13.0" y="22" width="3.4" height="10.5" rx="1" fill="#18181C"/>
+          <rect x="19.1" y="22" width="3.4" height="10.5" rx="1" fill="#18181C"/>
+          <rect x="31.3" y="22" width="3.4" height="10.5" rx="1" fill="#18181C"/>
+        </svg>
         <div class="brand-text">
+          <span class="brand-over">GRAND PIANO RHYTHM</span>
           <h1>도윤이 피아노</h1>
           <p>리듬게임 · <span id="songCount">0</span>곡</p>
         </div>
       </div>
       <div class="head-btns">
-        <button id="btnFree" class="pill gold">🎼 자유 연주</button>
-        <button id="btnSettings" class="pill">⚙️</button>
+        <button id="btnFree" class="pill gold">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          자유 연주
+        </button>
+        <button id="btnSettings" class="pill icon" aria-label="설정">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.7l-2-3.4a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.4a.5.5 0 0 0 .1.7L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.7l2 3.4a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.4a.5.5 0 0 0-.1-.7L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -72,12 +94,14 @@
   <!-- ================= 플레이 ================= -->
   <section id="screen-play" class="screen">
     <div class="hud">
-      <button id="btnPause" class="hud-btn" aria-label="일시정지">⏸</button>
+      <button id="btnPause" class="hud-btn" aria-label="일시정지">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+      </button>
       <div class="hud-song">
         <span id="hudTitle">곡</span>
         <span id="hudMeta" class="hud-meta">BPM</span>
       </div>
-      <div class="hud-score"><span id="hudScore">0</span></div>
+      <div class="hud-score"><small>SCORE</small><span id="hudScore">0</span></div>
     </div>
     <div class="play-area" id="playArea">
       <canvas id="fg"></canvas>
@@ -86,28 +110,38 @@
       <div class="countdown" id="countdown"></div>
       <div class="progress"><i id="progressBar"></i></div>
     </div>
-    <div class="keys" id="keys"></div>
+    <div class="piano-dock">
+      <div class="keys-rail" aria-hidden="true"><i></i><span>DOYOON · GRAND PIANO</span><i></i></div>
+      <div class="keys" id="keys"></div>
+    </div>
   </section>
 
   <!-- ================= 자유 연주 ================= -->
   <section id="screen-free" class="screen">
     <div class="hud">
-      <button id="btnFreeBack" class="hud-btn">←</button>
-      <div class="hud-song"><span>자유 연주</span><span class="hud-meta">도~높은 도</span></div>
+      <button id="btnFreeBack" class="hud-btn" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 8.5 12l7 7 1.5-1.5L11.5 12 17 6.5z"/></svg>
+      </button>
+      <div class="hud-song"><span>자유 연주</span><span class="hud-meta">도 ~ 높은 도 · 흰 건반 8 + 검은 건반 5</span></div>
       <div class="hud-score"><button id="btnFreeLabel" class="hud-btn small">계이름</button></div>
     </div>
     <div class="free-stage">
+      <div class="free-staff" aria-hidden="true"></div>
       <div class="free-big" id="freeBig"></div>
       <div class="free-notes" id="freeNotes"></div>
-      <div class="free-hint">건반을 마음껏 눌러 보세요! 🎵</div>
+      <div class="free-hint">건반을 마음껏 눌러 보세요! ♪</div>
     </div>
-    <div class="keys free-keys" id="freeKeys"></div>
+    <div class="piano-dock">
+      <div class="keys-rail" aria-hidden="true"><i></i><span>DOYOON · GRAND PIANO</span><i></i></div>
+      <div class="free-keys" id="freeKeys"></div>
+    </div>
   </section>
 
   <!-- ================= 오버레이: 일시정지 ================= -->
   <div class="overlay" id="pauseOverlay">
     <div class="card">
-      <h2>잠깐 쉬는 중 🍊</h2>
+      <p class="card-over">PAUSED</p>
+      <h2>잠깐 쉬는 중</h2>
       <div class="card-row">
         <button class="btn primary" id="btnResume">계속 하기</button>
       </div>
@@ -121,6 +155,7 @@
   <!-- ================= 오버레이: 결과 ================= -->
   <div class="overlay" id="resultOverlay">
     <div class="card result">
+      <p class="card-over">RESULT</p>
       <div class="stars" id="resStars"><i>★</i><i>★</i><i>★</i></div>
       <h2 id="resTitle">곡</h2>
       <p class="res-sub" id="resSub">끝까지 완주했어요!</p>
@@ -142,7 +177,8 @@
   <!-- ================= 오버레이: 설정 ================= -->
   <div class="overlay" id="settingsOverlay">
     <div class="card settings">
-      <h2>설정 ⚙️</h2>
+      <p class="card-over">SETTINGS</p>
+      <h2>설정</h2>
 
       <label class="set-row">
         <span>소리 늦음 보정 <b id="offsetVal">0ms</b></span>
@@ -182,7 +218,7 @@
 
       <div class="set-row">
         <span>소리 테스트</span>
-        <button class="btn small" id="btnSoundTest">🎵 도미솔 듣기</button>
+        <button class="btn small" id="btnSoundTest">♪ 도미솔 듣기</button>
       </div>
 
       <div class="set-row">

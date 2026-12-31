@@ -1,5 +1,5 @@
 /* 도윤이 피아노 리듬게임 — 오프라인 캐시 (PWA) */
-var CACHE = 'doyoon-piano-rhythm-v1.0.0';
+var CACHE = 'doyoon-piano-rhythm-v2.0.0';
 var ASSETS = [
   './',
   './index.html',
