@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFF3DC">
+<meta name="description" content="도윤이를 위한 피아노 리듬게임">
+<title>도윤이 피아노 리듬게임 🎹</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 곡 선택 (로비) ================= -->
+  <section id="screen-lobby" class="screen active">
+    <header class="lobby-head">
+      <div class="brand">
+        <span class="brand-emoji">🎹</span>
+        <div class="brand-text">
+          <h1>도윤이 피아노</h1>
+          <p>리듬게임 · <span id="songCount">0</span>곡</p>
+        </div>
+      </div>
+      <div class="head-btns">
+        <button id="btnFree" class="pill gold">🎼 자유 연주</button>
+        <button id="btnSettings" class="pill">⚙️</button>
+      </div>
+    </header>
+
+    <nav class="filters" id="filters">
+      <button class="filter on" data-level="all">전체</button>
+      <button class="filter" data-level="easy">쉬움</button>
+      <button class="filter" data-level="normal">보통</button>
+      <button class="filter" data-level="hard">도전</button>
+    </nav>
+
+    <div class="lobby-scroll" id="lobbyScroll">
+      <div class="song-grid" id="songGrid"></div>
+      <p class="credit">모든 곡은 저작권이 만료된 퍼블릭 도메인 민요·클래식입니다.</p>
+    </div>
+
+    <footer class="lobby-foot">
+      <div class="opt"><span class="opt-k">빠르기</span>
+        <div class="chips" id="speedChips">
+          <button data-v="0.75">느리게</button>
+          <button data-v="1" class="on">보통</button>
+          <button data-v="1.2">빠르게</button>
+        </div>
+      </div>
+      <div class="opt"><span class="opt-k">건반</span>
+        <div class="chips" id="laneChips">
+          <button data-v="4" class="on">4개</button>
+          <button data-v="5">5개</button>
+        </div>
+      </div>
+      <div class="opt"><span class="opt-k">난이도</span>
+        <div class="chips" id="diffChips">
+          <button data-v="easy">쉬움</button>
+          <button data-v="normal" class="on">보통</button>
+          <button data-v="hard">도전</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= 플레이 ================= -->
+  <section id="screen-play" class="screen">
+    <div class="hud">
+      <button id="btnPause" class="hud-btn" aria-label="일시정지">⏸</button>
+      <div class="hud-song">
+        <span id="hudTitle">곡</span>
+        <span id="hudMeta" class="hud-meta">BPM</span>
+      </div>
+      <div class="hud-score"><span id="hudScore">0</span></div>
+    </div>
+    <div class="play-area" id="playArea">
+      <canvas id="fg"></canvas>
+      <div class="combo-box" id="comboBox"><b id="comboNum">0</b><span>COMBO</span></div>
+      <div class="judge-box" id="judgeBox"></div>
+      <div class="countdown" id="countdown"></div>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+    <div class="keys" id="keys"></div>
+  </section>
+
+  <!-- ================= 자유 연주 ================= -->
+  <section id="screen-free" class="screen">
+    <div class="hud">
+      <button id="btnFreeBack" class="hud-btn">←</button>
+      <div class="hud-song"><span>자유 연주</span><span class="hud-meta">도~높은 도</span></div>
+      <div class="hud-score"><button id="btnFreeLabel" class="hud-btn small">계이름</button></div>
+    </div>
+    <div class="free-stage">
+      <div class="free-big" id="freeBig"></div>
+      <div class="free-notes" id="freeNotes"></div>
+      <div class="free-hint">건반을 마음껏 눌러 보세요! 🎵</div>
+    </div>
+    <div class="keys free-keys" id="freeKeys"></div>
+  </section>
+
+  <!-- ================= 오버레이: 일시정지 ================= -->
+  <div class="overlay" id="pauseOverlay">
+    <div class="card">
+      <h2>잠깐 쉬는 중 🍊</h2>
+      <div class="card-row">
+        <button class="btn primary" id="btnResume">계속 하기</button>
+      </div>
+      <div class="card-row">
+        <button class="btn" id="btnRestart">다시 하기</button>
+        <button class="btn" id="btnQuit">곡 선택</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 오버레이: 결과 ================= -->
+  <div class="overlay" id="resultOverlay">
+    <div class="card result">
+      <div class="stars" id="resStars"><i>★</i><i>★</i><i>★</i></div>
+      <h2 id="resTitle">곡</h2>
+      <p class="res-sub" id="resSub">끝까지 완주했어요!</p>
+      <div class="res-score"><span id="resScore">0</span><small>점</small></div>
+      <div class="res-grid">
+        <div><span>정확도</span><b id="resAcc">0%</b></div>
+        <div><span>최대 콤보</span><b id="resCombo">0</b></div>
+        <div><span>PERFECT</span><b id="resPerfect">0</b></div>
+        <div><span>MISS</span><b id="resMiss">0</b></div>
+      </div>
+      <p class="res-best" id="resBest"></p>
+      <div class="card-row">
+        <button class="btn primary" id="btnAgain">다시 하기</button>
+        <button class="btn" id="btnToLobby">다른 곡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 오버레이: 설정 ================= -->
+  <div class="overlay" id="settingsOverlay">
+    <div class="card settings">
+      <h2>설정 ⚙️</h2>
+
+      <label class="set-row">
+        <span>소리 늦음 보정 <b id="offsetVal">0ms</b></span>
+        <input type="range" id="offsetRange" min="-150" max="150" step="5" value="0">
+        <small>소리가 늦게 들리면 오른쪽(+)으로 조금씩 옮겨 보세요.</small>
+      </label>
+
+      <label class="set-row">
+        <span>소리 크기</span>
+        <input type="range" id="volRange" min="0" max="100" step="5" value="80">
+      </label>
+
+      <div class="set-row">
+        <span>노트 이름</span>
+        <div class="chips" id="labelChips">
+          <button data-v="solfege" class="on">계이름</button>
+          <button data-v="letter">알파벳</button>
+          <button data-v="none">없음</button>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <span>박자 소리</span>
+        <div class="chips" id="metroChips">
+          <button data-v="1" class="on">켜기</button>
+          <button data-v="0">끄기</button>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <span>건반 개수</span>
+        <div class="chips" id="laneChips2">
+          <button data-v="4" class="on">4개</button>
+          <button data-v="5">5개</button>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <span>소리 테스트</span>
+        <button class="btn small" id="btnSoundTest">🎵 도미솔 듣기</button>
+      </div>
+
+      <div class="set-row">
+        <span>터치 테스트 <b id="touchCount">0</b></span>
+        <div class="touch-pad" id="touchPad">
+          <i data-lane="0"></i><i data-lane="1"></i><i data-lane="2"></i><i data-lane="3"></i>
+        </div>
+        <small>손가락을 여러 개 대 보세요. 동시에 눌러도 잘 되는지 확인!</small>
+      </div>
+
+      <div class="card-row">
+        <button class="btn primary" id="btnCloseSettings">닫기</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="./songs.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
